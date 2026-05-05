@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Alunos</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 500px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      padding: 10px;
+    }
+
+    li:nth-child(even) {
+      background: #f2f2f2;
+    }
+
+    li:nth-child(odd) {
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Cadastro de Alunos</h2>
+
+  <input type="text" id="nome" placeholder="Nome do aluno">
+  <button onclick="enviar()">Enviar</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwpEIgWjRo7ceVKgGoTMlqbNRZcIZ_FkZnHbIHfkKYxqhTNCgDSc0P9hEWGdye4x-A/exec";
+
+    async function enviar() {
+      const nomeInput = document.getElementById("nome");
+      const nome = nomeInput.value.trim();
+
+      if (!nome) return;
+
+      await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ nome })
+      });
+
+      nomeInput.value = "";
+      carregar();
+    }
+
+    async function carregar() {
+      const res = await fetch(API_URL);
+      const lista = await res.json();
+
+      const ul = document.getElementById("lista");
+      ul.innerHTML = "";
+
+      lista.forEach(nome => {
+        const li = document.createElement("li");
+        li.textContent = nome;
+        ul.appendChild(li);
+      });
+    }
+
+    carregar();
+  </script>
+
+</body>
+</html>
